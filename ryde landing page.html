@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RYDE · Islamabad & Rawalpindi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* ----- TRANSITIONS ----- */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .fade-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .fade-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: all 0.9s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .fade-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .scale-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ----- NAVIGATION ----- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #f97316;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #f97316;
+            font-style: italic;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1a1a1a;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: #f97316;
+        }
+
+        .nav-cta {
+            background: #f97316;
+            color: #fff !important;
+            padding: 0.6rem 1.8rem;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: #1a1a1a !important;
+            color: #fff !important;
+            transform: scale(1.05);
+        }
+
+        /* ----- HERO ----- */
+        .hero {
+            padding: 4rem 0 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            min-height: 80vh;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero-content h1 .highlight {
+            color: #f97316;
+            position: relative;
+        }
+
+        .hero-content h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: #f97316;
+            opacity: 0.3;
+            border-radius: 4px;
+        }
+
+        .hero-sub {
+            font-size: 1.2rem;
+            color: #4a4a4a;
+            margin-bottom: 1.8rem;
+            max-width: 500px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #f97316;
+            color: #fff;
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .price-tag {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .price-tag .big {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #f97316;
+        }
+
+        .price-tag .label {
+            font-weight: 600;
+            color: #4a4a4a;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn-coming {
+            background: #f97316;
+            color: #fff;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+            cursor: default;
+            opacity: 0.8;
+        }
+
+        .btn-coming i {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.4; }
+            100% { opacity: 1; }
+        }
+
+        .btn-secondary {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: #f97316;
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-image .phone-mock {
+            background: #1a1a1a;
+            border-radius: 40px;
+            padding: 1.5rem 1rem;
+            width: 300px;
+            height: 550px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.2);
+            position: relative;
+            border: 4px solid #f97316;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            transition: transform 0.5s;
+        }
+
+        .hero-image .phone-mock:hover {
+            transform: rotate(-2deg) scale(1.02);
+        }
+
+        .phone-mock .mock-header {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #f97316;
+            font-style: italic;
+        }
+
+        .phone-mock .mock-sub {
+            font-size: 0.9rem;
+            color: #aaa;
+            margin: 0.5rem 0;
+        }
+
+        .phone-mock .mock-price {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #f97316;
+            margin: 0.5rem 0;
+        }
+
+        .phone-mock .mock-route {
+            background: #2a2a2a;
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            width: 80%;
+            text-align: center;
+            margin: 0.5rem 0;
+        }
+
+        .phone-mock .mock-btn {
+            background: #f97316;
+            color: #fff;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .phone-mock .mock-btn:hover {
+            background: #fff;
+            color: #1a1a1a;
+        }
+
+        /* ----- SECURITY BANNER ----- */
+        .security-bar {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 1.2rem 0;
+            border-top: 3px solid #f97316;
+            border-bottom: 3px solid #f97316;
+        }
+
+        .security-bar .container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .security-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .security-item i {
+            color: #f97316;
+            font-size: 1.4rem;
+        }
+
+        /* ----- SECTIONS ----- */
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .section-title .highlight {
+            color: #f97316;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #4a4a4a;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* ----- FEATURES GRID ----- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 20px;
+            border: 2px solid #f0f0f0;
+            transition: all 0.4s;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            border-color: #f97316;
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(249, 115, 22, 0.1);
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: #f97316;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            color: #4a4a4a;
+            font-size: 0.95rem;
+        }
+
+        /* ----- STUDENT SECTION ----- */
+        .student-section {
+            background: #1a1a1a;
+            color: #fff;
+            border-top: 4px solid #f97316;
+            border-bottom: 4px solid #f97316;
+        }
+
+        .student-section .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .student-content h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+        }
+
+        .student-content h2 .highlight {
+            color: #f97316;
+        }
+
+        .student-content p {
+            font-size: 1.1rem;
+            color: #ccc;
+            margin: 1.5rem 0;
+        }
+
+        .student-content .btn-coming {
+            background: #f97316;
+            cursor: default;
+        }
+
+        .student-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item .number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #f97316;
+        }
+
+        .stat-item .label {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* ----- CONTACT SECTION ----- */
+        .contact-section {
+            background: #f8f8f8;
+            border-top: 3px solid #f97316;
+            border-bottom: 3px solid #f97316;
+        }
+
+        .contact-box {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 3rem;
+            border-radius: 24px;
+            border: 3px solid #f97316;
+            text-align: center;
+            transition: all 0.4s;
+        }
+
+        .contact-box:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 60px rgba(249, 115, 22, 0.15);
+        }
+
+        .contact-box i {
+            font-size: 3.5rem;
+            color: #f97316;
+            margin-bottom: 1rem;
+        }
+
+        .contact-box h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-box p {
+            font-size: 1.1rem;
+            color: #4a4a4a;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-box .email {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #f97316;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 0.5rem;
+            transition: 0.3s;
+        }
+
+        .contact-box .email:hover {
+            color: #1a1a1a;
+            transform: scale(1.05);
+        }
+
+        .contact-box .response-time {
+            margin-top: 1rem;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* ----- COMING SOON CTA ----- */
+        .cta-section {
+            background: #f97316;
+            color: #fff;
+            text-align: center;
+            padding: 4rem 0;
+            border-top: 4px solid #1a1a1a;
+            border-bottom: 4px solid #1a1a1a;
+        }
+
+        .cta-section h2 {
+            font-size: 3rem;
+            font-weight: 800;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin: 1rem 0 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-section .coming-badge {
+            display: inline-block;
+            background: #1a1a1a;
+            color: #fff;
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            border: 2px solid #fff;
+        }
+
+        .cta-section .coming-badge i {
+            margin-right: 0.8rem;
+            animation: pulse 2s infinite;
+        }
+
+        .cta-section .sub-text {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* ----- FOOTER ----- */
+        footer {
+            background: #1a1a1a;
+            color: #ccc;
+            padding: 3rem 0;
+            border-top: 4px solid #f97316;
+        }
+
+        footer .container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        footer .brand h3 {
+            color: #fff;
+            font-size: 1.8rem;
+        }
+
+        footer .brand h3 span {
+            color: #f97316;
+        }
+
+        footer .brand p {
+            font-size: 0.9rem;
+            max-width: 300px;
+            margin-top: 0.5rem;
+        }
+
+        footer .links {
+            display: flex;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        footer .links div {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        footer .links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        footer .links a:hover {
+            color: #f97316;
+        }
+
+        footer .links .label {
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.3rem;
+        }
+
+        footer .dev {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #777;
+            width: 100%;
+        }
+
+        footer .dev strong {
+            color: #f97316;
+        }
+
+        /* ----- RESPONSIVE ----- */
+        @media (max-width: 992px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            .hero-sub {
+                margin: 0 auto 1.8rem;
+            }
+            .price-tag {
+                justify-content: center;
+            }
+            .hero-buttons {
+                justify-content: center;
+            }
+            .student-section .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .student-stats {
+                justify-content: center;
+            }
+            .nav-links {
+                display: none;
+            }
+            .hero-image .phone-mock {
+                width: 240px;
+                height: 440px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 0 1.2rem;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+            .security-bar .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .contact-box {
+                padding: 2rem 1.5rem;
+            }
+            .contact-box .email {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="logo">RYDE</div>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#students">Students</a>
+            <a href="#contact">Contact</a>
+            <a href="#download" class="nav-cta">Coming Soon</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero container" id="home">
+        <div class="hero-content fade-left">
+            <div class="hero-badge"><i class="fas fa-shield-alt"></i> Islamabad · Rawalpindi</div>
+            <h1>Your City, <br /><span class="highlight">Your Ride.</span></h1>
+            <p class="hero-sub">
+                Safe, affordable, and student-friendly. Base fare just <strong>Rs. 99</strong> — only 5% goes to RYDE, the rest to your driver.
+            </p>
+            <div class="price-tag">
+                <span class="big">Rs. 99</span>
+                <span class="label">Base Fare · No Surge</span>
+            </div>
+            <div class="hero-buttons">
+                <span class="btn-coming"><i class="fas fa-clock"></i> Coming Soon</span>
+                <a href="#contact" class="btn-secondary"><i class="fas fa-envelope"></i> Notify Me</a>
+            </div>
+        </div>
+        <div class="hero-image fade-right">
+            <div class="phone-mock">
+                <div class="mock-header">RYDE</div>
+                <div class="mock-sub">Islamabad → Rawalpindi</div>
+                <div class="mock-price">Rs. 99</div>
+                <div class="mock-route"><i class="fas fa-map-marker-alt" style="color:#f97316;"></i> F-7 → Saddar</div>
+                <div class="mock-route" style="margin-top:0.3rem;"><i class="fas fa-user" style="color:#f97316;"></i> Driver: Ahmed (4.9⭐)</div>
+                <button class="mock-btn"><i class="fas fa-play"></i> Ride Now</button>
+                <div style="margin-top:0.8rem;font-size:0.7rem;color:#666;">🔒 End-to-end encrypted</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECURITY BAR -->
+    <div class="security-bar">
+        <div class="container">
+            <div class="security-item"><i class="fas fa-shield-alt"></i> Verified Drivers · Islamabad & Rawalpindi</div>
+            <div class="security-item"><i class="fas fa-lock"></i> End-to-End Encrypted</div>
+            <div class="security-item"><i class="fas fa-video"></i> 24/7 Trip Monitoring</div>
+            <div class="security-item"><i class="fas fa-id-card"></i> Driver Identity Verified</div>
+            <div class="security-item"><i class="fas fa-phone-alt"></i> Emergency SOS</div>
+        </div>
+    </div>
+
+    <!-- FEATURES -->
+    <section id="features">
+        <div class="container">
+            <h2 class="section-title fade-up">Why <span class="highlight">RYDE</span>?</h2>
+            <p class="section-sub fade-up">Safe, fair, and built for Islamabad & Rawalpindi.</p>
+            <div class="features-grid">
+                <div class="feature-card scale-in">
+                    <i class="fas fa-rupee-sign"></i>
+                    <h3>Only 5% Fee</h3>
+                    <p>RYDE takes just 5% — the rest goes to your driver. Fair for everyone.</p>
+                </div>
+                <div class="feature-card scale-in">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>ISB · RWP Only</h3>
+                    <p>Built specifically for the twin cities. Local support, local drivers.</p>
+                </div>
+                <div class="feature-card scale-in">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Student Friendly</h3>
+                    <p>Students can earn pocket money by driving. Flexible hours, great pay.</p>
+                </div>
+                <div class="feature-card scale-in">
+                    <i class="fas fa-shield-virus"></i>
+                    <h3>Safety First</h3>
+                    <p>Real-time tracking, SOS, and fully verified drivers.</p>
+                </div>
+                <div class="feature-card scale-in">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <h3>Affordable Rides</h3>
+                    <p>Base fare Rs.99 — no surge pricing, even in rush hour.</p>
+                </div>
+                <div class="feature-card scale-in">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Fast Pickup</h3>
+                    <p>Average pickup time: under 5 minutes in ISB/RWP.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STUDENT SECTION -->
+    <section class="student-section" id="students">
+        <div class="container">
+            <div class="student-content fade-left">
+                <h2>Are you a <span class="highlight">Student</span>?<br />Want pocket money?</h2>
+                <p><strong>RYDE pe ajao!</strong> Drive on your own schedule — after classes, on weekends, whenever you want. Keep 95% of every fare. Perfect for students who want to earn without committing to a full-time job.</p>
+                <div class="student-stats">
+                    <div class="stat-item">
+                        <div class="number">95%</div>
+                        <div class="label">Driver keeps</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number">Rs.99</div>
+                        <div class="label">Base fare</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="number">500+</div>
+                        <div class="label">Student drivers</div>
+                    </div>
+                </div>
+                <span class="btn-coming" style="margin-top:1.5rem;display:inline-flex;padding:1rem 2.5rem;"><i class="fas fa-clock"></i> Coming Soon</span>
+            </div>
+            <div class="fade-right" style="text-align:center;">
+                <div style="background:#2a2a2a;border-radius:30px;padding:2rem;border:3px solid #f97316;">
+                    <i class="fas fa-user-graduate" style="font-size:4rem;color:#f97316;"></i>
+                    <h3 style="color:#fff;margin:1rem 0;">Student Driver?</h3>
+                    <p style="color:#aaa;">Join 500+ students earning pocket money with RYDE.</p>
+                    <div style="background:#f97316;padding:0.5rem;border-radius:12px;margin-top:1rem;color:#fff;font-weight:700;">Flexible · Safe · Profitable</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-box fade-up">
+                <i class="fas fa-headset"></i>
+                <h2>Any Help?</h2>
+                <p>We're here for you 24/7. Reach out to us anytime.</p>
+                <a href="mailto:supportryde@gmail.com" class="email">supportryde@gmail.com</a>
+                <div class="response-time">
+                    <i class="fas fa-clock" style="color:#f97316;"></i> Response within 2 hours
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMING SOON CTA -->
+    <section class="cta-section" id="download">
+        <div class="container">
+            <h2 class="fade-up">Ready to <span style="color:#1a1a1a;">RYDE</span>?</h2>
+            <p class="fade-up">We're launching soon in Islamabad & Rawalpindi. Be the first to know!</p>
+            <div class="coming-badge fade-up">
+                <i class="fas fa-rocket"></i> Coming Soon
+            </div>
+            <p class="sub-text"><i class="fas fa-envelope"></i> Get notified at <strong>supportryde@gmail.com</strong></p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="brand">
+                <h3>RY<span>DE</span></h3>
+                <p>Safe, affordable rides for Islamabad & Rawalpindi. Built for students, driven by fairness.</p>
+                <div style="margin-top:1rem;display:flex;gap:1rem;font-size:1.5rem;">
+                    <a href="#" style="color:#f97316;"><i class="fab fa-instagram"></i></a>
+                    <a href="#" style="color:#f97316;"><i class="fab fa-twitter"></i></a>
+                    <a href="#" style="color:#f97316;"><i class="fab fa-facebook"></i></a>
+                </div>
+            </div>
+            <div class="links">
+                <div>
+                    <span class="label">Company</span>
+                    <a href="#">About</a>
+                    <a href="#">Safety</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Careers</a>
+                </div>
+                <div>
+                    <span class="label">Support</span>
+                    <a href="#">Help Center</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms</a>
+                </div>
+                <div>
+                    <span class="label">For Drivers</span>
+                    <a href="#">Become a Driver</a>
+                    <a href="#">Student Driver</a>
+                    <a href="#">Driver FAQ</a>
+                </div>
+            </div>
+            <div class="dev">
+                <p>Powered by <strong>Gen2 Softworks</strong> · Developed by <strong>Raja Haider Dhanyal</strong></p>
+                <p style="margin-top:0.3rem;">© 2026 RYDE · Islamabad & Rawalpindi</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Intersection Observer for transitions -->
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.fade-up, .fade-left, .fade-right, .scale-in').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
